@@ -78,7 +78,7 @@ CSV_FIELDS = ["timestamp_utc", "name", "email", "phone", "company", "message", "
 # Written into the "form" column of every saved row, so submissions from each
 # regional deployment stay tellable apart in one sheet. Override per deployment
 # with the FORM_LABEL environment variable.
-FORM_LABEL = os.environ.get("FORM_LABEL", "UAE")
+FORM_LABEL = os.environ.get("FORM_LABEL", "Details Form")
 
 # ── Logging ────────────────────────────────────────────────────────────────
 

@@ -590,9 +590,9 @@ form.busy .field{ pointer-events:none; opacity:.25; transition:opacity .3s ease;
       </div>
 
       <div class="field from-left">
-        <label for="email">Email</label>
+        <label for="email"><span>Email</span> <span class="opt">(optional)</span></label>
         <div class="input-wrap">
-          <input id="email" type="email" placeholder="you@company.ae" autocomplete="email" inputmode="email" required />
+          <input id="email" type="email" placeholder="you@company.ae" autocomplete="email" inputmode="email" />
         </div>
       </div>
 
@@ -604,9 +604,9 @@ form.busy .field{ pointer-events:none; opacity:.25; transition:opacity .3s ease;
       </div>
 
       <div class="field from-left">
-        <label for="phone"><span>Phone</span> <span class="opt">(optional)</span></label>
+        <label for="phone">Phone</label>
         <div class="input-wrap">
-          <input id="phone" type="tel" placeholder="e.g. +971 50 123 4567" autocomplete="tel" inputmode="tel" />
+          <input id="phone" type="tel" placeholder="e.g. +971 50 123 4567" autocomplete="tel" inputmode="tel" required />
         </div>
       </div>
 
@@ -669,8 +669,7 @@ form.busy .field{ pointer-events:none; opacity:.25; transition:opacity .3s ease;
     </svg>
   </div>
   <div class="success-text">
-    <h2>Thanks — it's on its way.</h2>
-    <p>Our team will reach out using the details you shared.</p>
+    <h2>Thank you</h2>
   </div>
 </div>
 
@@ -690,6 +689,7 @@ const MESSAGES = {
   requiredFirst: 'Please enter your first name.',
   requiredLast: 'Please enter your last name.',
   invalidEmail: 'Please enter a valid email address.',
+  requiredPhone: 'Please enter your phone number.',
   genericError: 'Something went wrong. Please try again.'
 };
 function t(key){ return MESSAGES[key] || key; }
@@ -712,10 +712,12 @@ form.addEventListener('submit', async function(e){
   const firstName = document.getElementById('firstName');
   const lastName = document.getElementById('lastName');
   const emailInput = document.getElementById('email');
+  const phoneInput = document.getElementById('phone');
   let invalidField, errorKey;
   if (!firstName.value.trim()) { invalidField = firstName; errorKey = 'requiredFirst'; }
   else if (!lastName.value.trim()) { invalidField = lastName; errorKey = 'requiredLast'; }
-  else if (!emailInput.value.trim() || !emailInput.validity.valid) { invalidField = emailInput; errorKey = 'invalidEmail'; }
+  else if (emailInput.value.trim() && !emailInput.validity.valid) { invalidField = emailInput; errorKey = 'invalidEmail'; }
+  else if (!phoneInput.value.trim()) { invalidField = phoneInput; errorKey = 'requiredPhone'; }
   if (invalidField) {
     showError(errorKey);
     invalidField.focus();

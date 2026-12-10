@@ -179,8 +179,10 @@ def submit():
 
     if not full_name:
         return jsonify(ok=False, error="Name is required."), 400
-    if not email or not EMAIL_RE.match(email):
-        return jsonify(ok=False, error="A valid email is required."), 400
+    if not phone:
+        return jsonify(ok=False, error="A phone number is required."), 400
+    if email and not EMAIL_RE.match(email):
+        return jsonify(ok=False, error="Please enter a valid email address."), 400
 
     logger.info("Submission received: %s <%s> phone=%s", full_name, email, phone or "—")
 
